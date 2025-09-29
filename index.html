@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Trading Tools - Professional Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <h2>Trading Tools</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><button class="nav-item active" data-tool="dashboard">Dashboard</button></li>
+                <li><button class="nav-item" data-tool="green-book">Green Book Calculator</button></li>
+                <li><button class="nav-item" data-tool="liability">Liability Calculator</button></li>
+                <li><button class="nav-item" data-tool="goal-market">Goal Market Simulator</button></li>
+                <li><button class="nav-item" data-tool="time-decay">Time Decay Simulator</button></li>
+                <li><button class="nav-item" data-tool="stats-analysis">Stats Analysis</button></li>
+                <li><button class="nav-item" data-tool="pre-trade">Pre-Trade Checklist</button></li>
+                <li><button class="nav-item" data-tool="in-play">In-Play Checklist</button></li>
+                <li><button class="nav-item" data-tool="xg-calculator">xG Calculator</button></li>
+                <li><button class="nav-item" data-tool="market-matrix">Market Selection</button></li>
+                <li><button class="nav-item" data-tool="odds-movement">Odds Movement</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard View -->
+            <div id="dashboard" class="tool-section active">
+                <h1>Football Trading Dashboard</h1>
+                <div class="dashboard-grid">
+                    <div class="tool-card" data-tool="green-book">
+                        <h3>Green Book Calculator</h3>
+                        <p>Calculate optimal odds ranges for guaranteed profit</p>
+                        <div class="card-icon">📊</div>
+                    </div>
+                    <div class="tool-card" data-tool="liability">
+                        <h3>Liability Calculator</h3>
+                        <p>Calculate total exposure and required balance</p>
+                        <div class="card-icon">⚠️</div>
+                    </div>
+                    <div class="tool-card" data-tool="goal-market">
+                        <h3>Goal Market Simulator</h3>
+                        <p>Score-aware Over/Under markets in real-time</p>
+                        <div class="card-icon">⚽</div>
+                    </div>
+                    <div class="tool-card" data-tool="time-decay">
+                        <h3>Time Decay Simulator</h3>
+                        <p>Score-contextual odds improvement over time</p>
+                        <div class="card-icon">⏰</div>
+                    </div>
+                    <div class="tool-card" data-tool="stats-analysis">
+                        <h3>Stats Analysis</h3>
+                        <p>Live match statistics and trading signals</p>
+                        <div class="card-icon">📈</div>
+                    </div>
+                    <div class="tool-card" data-tool="pre-trade">
+                        <h3>Pre-Trade Checklist</h3>
+                        <p>Verify all conditions before trading</p>
+                        <div class="card-icon">✅</div>
+                    </div>
+                    <div class="tool-card" data-tool="in-play">
+                        <h3>In-Play Checklist</h3>
+                        <p>Monitor live trading conditions</p>
+                        <div class="card-icon">🎯</div>
+                    </div>
+                    <div class="tool-card" data-tool="xg-calculator">
+                        <h3>xG Calculator</h3>
+                        <p>Calculate Expected Goals and find value</p>
+                        <div class="card-icon">🎲</div>
+                    </div>
+                    <div class="tool-card" data-tool="market-matrix">
+                        <h3>Market Selection</h3>
+                        <p>Optimal market recommendations</p>
+                        <div class="card-icon">🎯</div>
+                    </div>
+                    <div class="tool-card" data-tool="odds-movement">
+                        <h3>Odds Movement</h3>
+                        <p>Dual-team market reactions to events</p>
+                        <div class="card-icon">📉</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Green Book Calculator -->
+            <div id="green-book" class="tool-section">
+                <h2>Green Book Calculator - Optimal Ranges</h2>
+                <div class="calculator-card">
+                    <div class="mode-toggle">
+                        <button class="mode-btn active" data-mode="lay-first">Lay First Mode</button>
+                        <button class="mode-btn" data-mode="back-first">Back First Mode</button>
+                    </div>
+                    
+                    <div id="lay-first-mode" class="mode-section active">
+                        <div class="input-group">
+                            <label>Lay Odds</label>
+                            <input type="number" id="layOddsFirst" placeholder="1.50" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Lay Stake (£)</label>
+                            <input type="number" id="layStakeFirst" placeholder="80" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Commission (%)</label>
+                            <input type="number" id="commissionLay" placeholder="2" step="0.1" value="2">
+                        </div>
+                    </div>
+
+                    <div id="back-first-mode" class="mode-section">
+                        <div class="input-group">
+                            <label>Back Odds</label>
+                            <input type="number" id="backOddsFirst" placeholder="2.00" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Back Stake (£)</label>
+                            <input type="number" id="backStakeFirst" placeholder="100" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Commission (%)</label>
+                            <input type="number" id="commissionBack" placeholder="2" step="0.1" value="2">
+                        </div>
+                    </div>
+
+                    <button class="btn-calculate" onclick="calculateOptimalRanges()">Calculate Optimal Ranges</button>
+                    <div class="results" id="greenBookResults"></div>
+                </div>
+            </div>
+
+            <!-- Liability Calculator -->
+            <div id="liability" class="tool-section">
+                <h2>Liability Calculator</h2>
+                <div class="calculator-card">
+                    <div class="input-group">
+                        <label>Lay Stake (£)</label>
+                        <input type="number" id="layStake" placeholder="80" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Lay Odds</label>
+                        <input type="number" id="liabilityLayOdds" placeholder="3.50" step="0.01">
+                    </div>
+                    <button class="btn-calculate" onclick="calculateLiability()">Calculate</button>
+                    <div class="results" id="liabilityResults"></div>
+                </div>
+            </div>
+
+            <!-- Goal Market Simulator -->
+            <div id="goal-market" class="tool-section">
+                <h2>In-Play Goal Market Simulator</h2>
+                <div class="simulator-controls">
+                    <div class="control-group">
+                        <label>Match Time (minutes)</label>
+                        <input type="range" id="matchTime" min="0" max="90" value="0" class="slider">
+                        <span id="timeDisplay">0</span> minutes
+                    </div>
+                    <div class="control-group">
+                        <label>Home Goals</label>
+                        <input type="number" id="homeGoals" min="0" max="10" value="0" class="score-input">
+                    </div>
+                    <div class="control-group">
+                        <label>Away Goals</label>
+                        <input type="number" id="awayGoals" min="0" max="10" value="0" class="score-input">
+                    </div>
+                </div>
+                
+                <div class="score-display">
+                    <h3>Current Score: <span id="scoreDisplay">0-0</span></h3>
+                </div>
+
+                <div class="market-odds" id="tradeableMarkets">
+                    <!-- Markets will be populated dynamically -->
+                </div>
+                
+                <div class="trading-opportunities" id="tradingOpportunities">
+                    <!-- Trading opportunities will be shown here -->
+                </div>
+            </div>
+
+            <!-- Time Decay Simulator -->
+            <div id="time-decay" class="tool-section">
+                <h2>Time Decay Simulator</h2>
+                <div class="decay-controls">
+                    <div class="control-group">
+                        <label>Current Score</label>
+                        <select id="decayScore">
+                            <option value="0-0">0-0</option>
+                            <option value="1-0">1-0</option>
+                            <option value="1-1">1-1</option>
+                            <option value="2-0">2-0</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label>Entry Time (minutes)</label>
+                        <input type="range" id="entryTime" min="0" max="75" value="0" class="slider">
+                        <span id="entryTimeDisplay">0</span> minutes
+                    </div>
+                </div>
+                
+                <div class="chart-container" style="position: relative; height: 400px;">
+                    <canvas id="timeDecayChart"></canvas>
+                </div>
+                
+                <div class="trade-opportunity-card">
+                    <h3>15-Minute Trade Opportunity</h3>
+                    <div id="tradeOpportunityDetails"></div>
+                </div>
+            </div>
+
+            <!-- Stats Analysis -->
+            <div id="stats-analysis" class="tool-section">
+                <h2>In-Play Stats Analysis</h2>
+                
+                <!-- Trading Signals at the top -->
+                <div class="trading-signals-top">
+                    <h3>Trading Signals</h3>
+                    <div id="tradingSignalsDisplay">
+                        <p class="no-signals">Click "Generate Signals" to analyze current match data</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="team-stats">
+                        <h4>Home Team</h4>
+                        <div class="input-group">
+                            <label>Shots on Target</label>
+                            <input type="number" id="homeShotsTarget" min="0" value="3">
+                        </div>
+                        <div class="input-group">
+                            <label>Possession %</label>
+                            <input type="number" id="homePossession" min="0" max="100" value="55">
+                        </div>
+                        <div class="input-group">
+                            <label>Corners</label>
+                            <input type="number" id="homeCorners" min="0" value="4">
+                        </div>
+                        <div class="input-group">
+                            <label>Cards</label>
+                            <input type="number" id="homeCards" min="0" value="1">
+                        </div>
+                    </div>
+                    <div class="team-stats">
+                        <h4>Away Team</h4>
+                        <div class="input-group">
+                            <label>Shots on Target</label>
+                            <input type="number" id="awayShotsTarget" min="0" value="2">
+                        </div>
+                        <div class="input-group">
+                            <label>Possession %</label>
+                            <input type="number" id="awayPossession" min="0" max="100" value="45">
+                        </div>
+                        <div class="input-group">
+                            <label>Corners</label>
+                            <input type="number" id="awayCorners" min="0" value="2">
+                        </div>
+                        <div class="input-group">
+                            <label>Cards</label>
+                            <input type="number" id="awayCards" min="0" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-controls">
+                    <button class="btn-generate" onclick="generateTradingSignals()">Generate Signals</button>
+                    <button class="btn-reset" onclick="resetStatsForm()">Reset</button>
+                </div>
+            </div>
+
+            <!-- Pre-Trade Checklist -->
+            <div id="pre-trade" class="tool-section">
+                <h2>Pre-Trade Checklist</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="teamNews">
+                        <label for="teamNews">Team news verified</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="weather">
+                        <label for="weather">Weather conditions checked</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="recentForm">
+                        <label for="recentForm">Recent form analyzed (last 6 games)</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="headToHead">
+                        <label for="headToHead">Head-to-head record reviewed</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="leagueContext">
+                        <label for="leagueContext">League context/motivation assessed</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="marketAssessment">
+                        <label for="marketAssessment">Market assessment completed</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="entryStrategy">
+                        <label for="entryStrategy">Entry strategy defined</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="exitStrategy">
+                        <label for="exitStrategy">Exit strategy defined</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="positionSize">
+                        <label for="positionSize">Position size calculated</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="riskReward">
+                        <label for="riskReward">Risk-reward ratio acceptable</label>
+                    </div>
+                </div>
+                <div class="checklist-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="preTradeProgress"></div>
+                    </div>
+                    <span id="preTradePercentage">0%</span>
+                </div>
+            </div>
+
+            <!-- In-Play Checklist -->
+            <div id="in-play" class="tool-section">
+                <h2>In-Play Trading Checklist</h2>
+                <div class="checklist">
+                    <div class="checklist-item">
+                        <input type="checkbox" id="liveStream">
+                        <label for="liveStream">Live stream quality verified</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="multipleMarkets">
+                        <label for="multipleMarkets">Multiple markets monitored</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="keyStats">
+                        <label for="keyStats">Key statistics tracked</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="timeRemaining">
+                        <label for="timeRemaining">Time remaining awareness</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="marketLiquidity">
+                        <label for="marketLiquidity">Market liquidity checked</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="exitTriggers">
+                        <label for="exitTriggers">Exit triggers defined</label>
+                    </div>
+                    <div class="checklist-item">
+                        <input type="checkbox" id="greenBookReady">
+                        <label for="greenBookReady">Green book calculations ready</label>
+                    </div>
+                </div>
+                <div class="checklist-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="inPlayProgress"></div>
+                    </div>
+                    <span id="inPlayPercentage">0%</span>
+                </div>
+            </div>
+
+            <!-- xG Calculator -->
+            <div id="xg-calculator" class="tool-section">
+                <h2>Expected Goals (xG) Calculator</h2>
+                <div class="xg-calculator">
+                    <div class="team-xg">
+                        <h4>Home Team</h4>
+                        <div class="input-group">
+                            <label>Shots on Target</label>
+                            <input type="number" id="homeShotsXG" placeholder="5" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Big Chances</label>
+                            <input type="number" id="homeBigChances" placeholder="2" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Box Entries</label>
+                            <input type="number" id="homeBoxEntries" placeholder="8" min="0">
+                        </div>
+                        <div class="xg-result">
+                            <strong>xG: <span id="homeXG">0.00</span></strong>
+                        </div>
+                    </div>
+                    <div class="team-xg">
+                        <h4>Away Team</h4>
+                        <div class="input-group">
+                            <label>Shots on Target</label>
+                            <input type="number" id="awayShotsXG" placeholder="3" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Big Chances</label>
+                            <input type="number" id="awayBigChances" placeholder="1" min="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Box Entries</label>
+                            <input type="number" id="awayBoxEntries" placeholder="5" min="0">
+                        </div>
+                        <div class="xg-result">
+                            <strong>xG: <span id="awayXG">0.00</span></strong>
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-calculate" onclick="calculateXG()">Calculate xG</button>
+                <div class="xg-analysis" id="xgAnalysis"></div>
+            </div>
+
+            <!-- Market Selection Matrix -->
+            <div id="market-matrix" class="tool-section">
+                <h2>Market Selection Matrix</h2>
+                <div class="matrix-controls">
+                    <div class="input-group">
+                        <label>Match Type</label>
+                        <select id="matchType">
+                            <option value="attacking">Both Teams Attacking</option>
+                            <option value="defensive">Both Teams Defensive</option>
+                            <option value="mixed">Mixed Styles</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>League Quality</label>
+                        <select id="leagueQuality">
+                            <option value="top">Top Tier</option>
+                            <option value="mid">Mid Tier</option>
+                            <option value="lower">Lower Tier</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="market-matrix">
+                    <div class="matrix-header">
+                        <div>Market</div>
+                        <div>Suitability</div>
+                        <div>Risk Level</div>
+                        <div>Liquidity</div>
+                    </div>
+                    <div class="matrix-row" id="over15Row">
+                        <div>Over 1.5 Goals</div>
+                        <div class="suitability" id="over15Suit">Good</div>
+                        <div class="risk" id="over15Risk">Low</div>
+                        <div class="liquidity" id="over15Liq">High</div>
+                    </div>
+                    <div class="matrix-row" id="over25Row">
+                        <div>Over 2.5 Goals</div>
+                        <div class="suitability" id="over25Suit">Excellent</div>
+                        <div class="risk" id="over25Risk">Medium</div>
+                        <div class="liquidity" id="over25Liq">High</div>
+                    </div>
+                    <div class="matrix-row" id="over35Row">
+                        <div>Over 3.5 Goals</div>
+                        <div class="suitability" id="over35Suit">Fair</div>
+                        <div class="risk" id="over35Risk">High</div>
+                        <div class="liquidity" id="over35Liq">Medium</div>
+                    </div>
+                    <div class="matrix-row" id="bttsRow">
+                        <div>BTTS</div>
+                        <div class="suitability" id="bttsSuit">Good</div>
+                        <div class="risk" id="bttsRisk">Medium</div>
+                        <div class="liquidity" id="bttsLiq">High</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Odds Movement Simulator -->
+            <div id="odds-movement" class="tool-section">
+                <h2>Odds Movement Simulator</h2>
+                <div class="team-toggle">
+                    <button class="team-btn active" data-team="home">Home Team Event</button>
+                    <button class="team-btn" data-team="away">Away Team Event</button>
+                </div>
+                
+                <div class="event-controls">
+                    <button class="event-btn" onclick="simulateTeamEvent('goal')">Goal</button>
+                    <button class="event-btn" onclick="simulateTeamEvent('redcard')">Red Card</button>
+                    <button class="event-btn" onclick="simulateTeamEvent('penalty')">Penalty</button>
+                    <button class="event-btn" onclick="resetOdds()">Reset</button>
+                </div>
+                
+                <div class="odds-comparison">
+                    <div class="odds-table">
+                        <div class="table-header">
+                            <div>Market</div>
+                            <div>Before</div>
+                            <div>After</div>
+                            <div>Change</div>
+                        </div>
+                        <div class="table-row">
+                            <div>Home Win</div>
+                            <div id="homeWinBefore">2.50</div>
+                            <div id="homeWinAfter">2.50</div>
+                            <div id="homeWinChange">-</div>
+                        </div>
+                        <div class="table-row">
+                            <div>Draw</div>
+                            <div id="drawBefore">3.20</div>
+                            <div id="drawAfter">3.20</div>
+                            <div id="drawChange">-</div>
+                        </div>
+                        <div class="table-row">
+                            <div>Away Win</div>
+                            <div id="awayWinBefore">2.80</div>
+                            <div id="awayWinAfter">2.80</div>
+                            <div id="awayWinChange">-</div>
+                        </div>
+                        <div class="table-row">
+                            <div>Over 2.5</div>
+                            <div id="over25Before">1.95</div>
+                            <div id="over25After">1.95</div>
+                            <div id="over25Change">-</div>
+                        </div>
+                        <div class="table-row">
+                            <div>BTTS Yes</div>
+                            <div id="bttsBefore">1.85</div>
+                            <div id="bttsAfter">1.85</div>
+                            <div id="bttsChange">-</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
